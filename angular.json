@@ -51,6 +51,7 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+              
             }
           },
           "defaultConfiguration": "production"
@@ -62,8 +63,8 @@
               "buildTarget": "frontendV:build:production"
             },
             "development": {
-              "buildTarget": "frontendV:build:development"
-            }
+              "buildTarget": "frontendV:build:development"              
+          }
           },
           "defaultConfiguration": "development"
         },
@@ -92,5 +93,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

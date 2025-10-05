@@ -1,0 +1,59 @@
+<div class="container">
+  <h2>Gestión de Usuarios</h2>
+
+  <!-- Formulario reactivo -->
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label>Nombre</label>
+      <input type="text" formControlName="nombre" />
+      <div *ngIf="userForm.get('nombre')?.invalid && userForm.get('nombre')?.touched">
+        <small *ngIf="userForm.get('nombre')?.errors?.['required']">El nombre es obligatorio</small>
+        <small *ngIf="userForm.get('nombre')?.errors?.['minlength']">Mínimo 3 caracteres</small>
+      </div>
+    </div>
+
+    <div>
+      <label>Email</label>
+      <input type="email" formControlName="email" />
+      <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+        <small *ngIf="userForm.get('email')?.errors?.['required']">El email es obligatorio</small>
+        <small *ngIf="userForm.get('email')?.errors?.['email']">Formato inválido</small>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="userForm.invalid">
+      {{ isEditing ? 'Actualizar' : 'Crear' }} Usuario
+    </button>
+
+    <button type="button" (click)="cancelEdit()" *ngIf="isEditing">
+      Cancelar
+    </button>
+  </form>
+
+  <hr />
+
+  <!-- Tabla de usuarios -->
+  <h3>Lista de Usuarios</h3>
+  <table border="1" width="100%">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.nombre }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          <button (click)="editUser(user)">Editar</button>
+          <button (click)="deleteUser(user.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
